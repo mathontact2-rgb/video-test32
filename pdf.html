@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>상담 리포트 받기</title>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#D9F7EC;font:17px/1.6 "Malgun Gothic",sans-serif;color:#1E2B29}main{background:#fff;border-radius:16px;padding:32px 28px;width:min(420px,calc(100% - 32px));text-align:center}h1{font-size:22px;margin:0 0 8px}p{margin:0 0 20px;color:#4b5a57}a{display:block;padding:14px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:10px}#s{background:#00806A;color:#fff}#o{color:#00705D;border:1px solid #00806A}[hidden]{display:none!important}</style></head>
+<body><main><h1 id="t">상담 리포트</h1><p id="m">불러오는 중이에요.</p><a id="s" hidden>PDF 저장</a><a id="o" hidden target="_blank" rel="noopener">저장하지 않고 보기</a></main>
+<script>
+(async()=>{const $=i=>document.getElementById(i),h=location.hash.slice(1);
+if(!/^[0-9a-f]{16}$/.test(h)){$('m').textContent='주소가 잘못됐어요. 코다에서 링크를 다시 눌러 주세요.';return}
+try{const r=await fetch('w/'+h+'.pdf');if(!r.ok)throw 0;const b=await r.arrayBuffer(),tail=new TextDecoder().decode(new Uint8Array(b).slice(-300)),k=tail.match(/%CONSULT-NAME ([A-Za-z0-9+\/=]+)/);
+const n=k?new TextDecoder().decode(Uint8Array.from(atob(k[1]),c=>c.charCodeAt(0)))+' 학생 상담 리포트':'상담 리포트';
+$('t').textContent=document.title=n;$('s').href=URL.createObjectURL(new Blob([b],{type:'application/pdf'}));$('s').download=n+'.pdf';$('o').href='w/'+h+'.pdf';$('s').hidden=$('o').hidden=false;
+$('m').textContent='PDF가 저장됐어요. 저장이 안 됐으면 아래 버튼을 눌러 주세요.';$('s').click()}
+catch(e){$('m').textContent='파일을 아직 찾을 수 없어요. 방금 만들어졌다면 5분쯤 뒤에 다시 눌러 주세요.'}})()
+</script></body></html>
